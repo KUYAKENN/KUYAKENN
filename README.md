@@ -3,6 +3,7 @@
 <img src="./assets/banner.svg" alt="Ken Aycardo — Lead Software Engineer" width="100%" />
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-1665FF?style=for-the-badge&logo=aboutdotme&logoColor=FFFFFF)](https://www.kennethaycardo.tech/)
+[![LinkedIn](./assets/linkedin-badge.svg)](https://www.linkedin.com/in/kenneth-aycardo-298262295/)
 [![Email](https://img.shields.io/badge/kennethjhonaycardo%40gmail.com-081F4D?style=for-the-badge&logo=gmail&logoColor=1CC8F2)](mailto:kennethjhonaycardo@gmail.com)
 
 </div>
@@ -52,6 +53,6 @@
 
 <div align="center">
 
-📍 Legazpi City, Philippines &nbsp;·&nbsp; ✉️ [kennethjhonaycardo@gmail.com](mailto:kennethjhonaycardo@gmail.com)
+📍 Legazpi City, Philippines &nbsp;·&nbsp; ✉️ [kennethjhonaycardo@gmail.com](mailto:kennethjhonaycardo@gmail.com) &nbsp;·&nbsp; 💼 [LinkedIn](https://www.linkedin.com/in/kenneth-aycardo-298262295/)
 
 </div>
