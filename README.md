@@ -27,42 +27,41 @@
 | 🕒 **Attendance management system** | 📝 **Online application and permit processing system** |
 | 🏛️ **Government agency portals and process automation** | 🛡️ **Managed IT, security and cloud infrastructure** |
 
-## Tech stack
+## Technologies & Tools
+
+<div align="center">
 
 **Languages**
 
-![TypeScript](https://img.shields.io/badge/TypeScript-081F4D?style=flat-square&logo=typescript&logoColor=1CC8F2)
-![JavaScript](https://img.shields.io/badge/JavaScript-081F4D?style=flat-square&logo=javascript&logoColor=1CC8F2)
-![Python](https://img.shields.io/badge/Python-081F4D?style=flat-square&logo=python&logoColor=1CC8F2)
-![PHP](https://img.shields.io/badge/PHP-081F4D?style=flat-square&logo=php&logoColor=1CC8F2)
-![Dart](https://img.shields.io/badge/Dart-081F4D?style=flat-square&logo=dart&logoColor=1CC8F2)
+<img src="https://skillicons.dev/icons?i=ts,js,py,php,dart,html,css" alt="TypeScript, JavaScript, Python, PHP, Dart, HTML, CSS" />
 
 **Frontend**
 
-![React](https://img.shields.io/badge/React-081F4D?style=flat-square&logo=react&logoColor=1CC8F2)
-![Next.js](https://img.shields.io/badge/Next.js-081F4D?style=flat-square&logo=nextdotjs&logoColor=1CC8F2)
-![Angular](https://img.shields.io/badge/Angular-081F4D?style=flat-square&logo=angular&logoColor=1CC8F2)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-081F4D?style=flat-square&logo=tailwindcss&logoColor=1CC8F2)
+<img src="https://skillicons.dev/icons?i=react,nextjs,angular,tailwind,vite" alt="React, Next.js, Angular, Tailwind CSS, Vite" />
 
 **Backend**
 
-![Node.js](https://img.shields.io/badge/Node.js-081F4D?style=flat-square&logo=nodedotjs&logoColor=1CC8F2)
-![NestJS](https://img.shields.io/badge/NestJS-081F4D?style=flat-square&logo=nestjs&logoColor=1CC8F2)
-![FastAPI](https://img.shields.io/badge/FastAPI-081F4D?style=flat-square&logo=fastapi&logoColor=1CC8F2)
-![Laravel](https://img.shields.io/badge/Laravel-081F4D?style=flat-square&logo=laravel&logoColor=1CC8F2)
-![Prisma](https://img.shields.io/badge/Prisma-081F4D?style=flat-square&logo=prisma&logoColor=1CC8F2)
-![Socket.IO](https://img.shields.io/badge/Socket.IO-081F4D?style=flat-square&logo=socketdotio&logoColor=1CC8F2)
+<img src="https://skillicons.dev/icons?i=nodejs,nestjs,express,fastapi,flask,laravel,socketio" alt="Node.js, NestJS, Express, FastAPI, Flask, Laravel, Socket.IO" />
 
-**Data, cloud & DevOps**
+**Mobile**
 
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-081F4D?style=flat-square&logo=postgresql&logoColor=1CC8F2)
-![MySQL](https://img.shields.io/badge/MySQL-081F4D?style=flat-square&logo=mysql&logoColor=1CC8F2)
-![Redis](https://img.shields.io/badge/Redis-081F4D?style=flat-square&logo=redis&logoColor=1CC8F2)
-![Supabase](https://img.shields.io/badge/Supabase-081F4D?style=flat-square&logo=supabase&logoColor=1CC8F2)
-![AWS](https://img.shields.io/badge/AWS-081F4D?style=flat-square&logoColor=1CC8F2)
-![GCP](https://img.shields.io/badge/GCP-081F4D?style=flat-square&logo=googlecloud&logoColor=1CC8F2)
-![Docker](https://img.shields.io/badge/Docker-081F4D?style=flat-square&logo=docker&logoColor=1CC8F2)
-![Git](https://img.shields.io/badge/Git-081F4D?style=flat-square&logo=git&logoColor=1CC8F2)
+<img src="https://skillicons.dev/icons?i=flutter,dart" alt="Flutter, Dart" />
+
+**Databases**
+
+<img src="https://skillicons.dev/icons?i=postgres,mysql,redis,supabase,prisma" alt="PostgreSQL, MySQL, Redis, Supabase, Prisma" />
+<img src="https://img.shields.io/badge/Drizzle_ORM-081F4D?style=for-the-badge&logo=drizzle&logoColor=C5F74F" alt="Drizzle ORM" height="48" />
+
+**Cloud & DevOps**
+
+<img src="https://skillicons.dev/icons?i=aws,gcp,cloudflare,vercel,docker,nginx,ubuntu,githubactions" alt="AWS, Google Cloud, Cloudflare, Vercel, Docker, Nginx, Ubuntu, GitHub Actions" />
+<img src="https://img.shields.io/badge/Railway-081F4D?style=for-the-badge&logo=railway&logoColor=FFFFFF" alt="Railway" height="48" />
+
+**Tools**
+
+<img src="https://skillicons.dev/icons?i=git,github,vscode,postman,linux,pnpm" alt="Git, GitHub, VS Code, Postman, Linux, pnpm" />
+
+</div>
 
 ## GitHub stats
 
