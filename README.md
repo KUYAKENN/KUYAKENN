@@ -18,11 +18,14 @@
 
 ## What I build
 
-- 🖊️ **NotarioPh**: electronic notarization platform
-- 👥 **HRIS with payroll**
-- 📒 **Accounting** and **billing** systems
-- 🎟️ **Queueing management system**
-- 💬 **Chatbot management system**
+| | |
+|---|---|
+| 🖊️ **NotarioPh**: electronic notarization platform | 👥 **HRIS with payroll** |
+| 📒 **Accounting system** | 💳 **Billing system** |
+| 🎟️ **Queueing management system** | 💬 **Chatbot management system** |
+| 📁 **Document management and tracking system** | 🎓 **Learning management system** |
+| 🕒 **Attendance management system** | 📝 **Online application and permit processing system** |
+| 🏛️ **Government agency portals and process automation** | 🛡️ **Managed IT, security and cloud infrastructure** |
 
 ## Tech stack
 
