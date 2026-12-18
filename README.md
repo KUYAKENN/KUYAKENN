@@ -65,7 +65,7 @@
 
 <div align="center">
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=KUYAKENN&show_icons=true&count_private=true&hide_border=true&hide_rank=true&card_width=495&bg_color=081F4D&title_color=1CC8F2&icon_color=1665FF&text_color=EEF4FB" alt="Ken's GitHub stats" />
+<img height="170" src="https://github-readme-stats.vercel.app/api?username=KUYAKENN&show_icons=true&count_private=true&hide_border=true&hide_rank=true&bg_color=081F4D&title_color=1CC8F2&icon_color=1665FF&text_color=EEF4FB" alt="Ken's GitHub stats" />
 <img height="170" src="https://streak-stats.demolab.com/?user=KUYAKENN&hide_border=true&background=081F4D&ring=1CC8F2&fire=1665FF&currStreakLabel=1CC8F2&sideLabels=EEF4FB&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=8893A4" alt="Ken's GitHub streak" />
 
 </div>
