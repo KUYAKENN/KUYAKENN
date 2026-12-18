@@ -63,7 +63,16 @@
 ![Docker](https://img.shields.io/badge/Docker-081F4D?style=flat-square&logo=docker&logoColor=1CC8F2)
 ![Git](https://img.shields.io/badge/Git-081F4D?style=flat-square&logo=git&logoColor=1CC8F2)
 
-## 2026 at a glance
+## GitHub stats
+
+<div align="center">
+
+<img height="170" src="https://github-readme-stats.vercel.app/api?username=KUYAKENN&show_icons=true&count_private=true&hide_border=true&rank_icon=default&bg_color=081F4D&title_color=1CC8F2&icon_color=1665FF&text_color=EEF4FB" alt="Ken's GitHub stats" />
+<img height="170" src="https://streak-stats.demolab.com/?user=KUYAKENN&hide_border=true&background=081F4D&ring=1CC8F2&fire=1665FF&currStreakLabel=1CC8F2&sideLabels=EEF4FB&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=8893A4" alt="Ken's GitHub streak" />
+
+</div>
+
+### 2026 at a glance
 
 <div align="center">
 
