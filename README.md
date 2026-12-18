@@ -1,12 +1,11 @@
 <div align="center">
 
-<img src="./assets/banner.svg" alt="Ken Aycardo — Lead Software Engineer · Founder, Kuyaken IT Solutions" width="100%" />
+<img src="./assets/banner.svg" alt="Ken Aycardo — Lead Software Engineer" width="100%" />
 
-### Lead Software Engineer @ Quanby IT · Founder, Kuyaken IT Solutions
+### Lead Software Engineer @ Quanby IT · Full-Stack · Start to Deployment
 
-[![Website](https://img.shields.io/badge/kuyaken.com-081F4D?style=for-the-badge&logo=googlechrome&logoColor=1CC8F2)](https://kuyaken.com)
 [![Portfolio](https://img.shields.io/badge/Portfolio-1665FF?style=for-the-badge&logo=aboutdotme&logoColor=FFFFFF)](https://www.kennethaycardo.tech/)
-[![Email](https://img.shields.io/badge/contact%40kuyaken.com-081F4D?style=for-the-badge&logo=gmail&logoColor=1CC8F2)](mailto:contact@kuyaken.com)
+[![Email](https://img.shields.io/badge/kennethjhonaycardo%40gmail.com-081F4D?style=for-the-badge&logo=gmail&logoColor=1CC8F2)](mailto:kennethjhonaycardo@gmail.com)
 
 </div>
 
@@ -14,7 +13,7 @@
 
 - **Lead Software Engineer** at Quanby Solutions Inc. (Quanby IT) since Nov 2023 · 5+ years in software engineering
 - **Full-cycle builder**: from start to deployment and user training
-- **Founder** of [Kuyaken IT Solutions](https://kuyaken.com): managed IT, security, cloud and infrastructure
+- Builds **full-stack web and mobile systems** for government, education and business
 - Bicol University graduate · Admitted to the BU Graduate School **Master in Information Systems** program
 
 ## What I build
@@ -24,7 +23,6 @@
 - 📒 **Accounting** and **billing** systems
 - 🎟️ **Queueing management system**
 - 💬 **Chatbot management system**
-- 🛡️ **Managed IT, security and cloud** infrastructure via Kuyaken IT Solutions
 
 ## Tech stack
 
@@ -67,7 +65,7 @@
 
 <div align="center">
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=KUYAKENN&show_icons=true&count_private=true&hide_border=true&rank_icon=default&bg_color=081F4D&title_color=1CC8F2&icon_color=1665FF&text_color=EEF4FB" alt="Ken's GitHub stats" />
+<img height="170" src="https://github-readme-stats.vercel.app/api?username=KUYAKENN&show_icons=true&count_private=true&hide_border=true&hide_rank=true&card_width=495&bg_color=081F4D&title_color=1CC8F2&icon_color=1665FF&text_color=EEF4FB" alt="Ken's GitHub stats" />
 <img height="170" src="https://streak-stats.demolab.com/?user=KUYAKENN&hide_border=true&background=081F4D&ring=1CC8F2&fire=1665FF&currStreakLabel=1CC8F2&sideLabels=EEF4FB&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=8893A4" alt="Ken's GitHub streak" />
 
 </div>
@@ -82,6 +80,6 @@
 
 <div align="center">
 
-📍 Legazpi City, Philippines &nbsp;·&nbsp; ✉️ [contact@kuyaken.com](mailto:contact@kuyaken.com)
+📍 Legazpi City, Philippines &nbsp;·&nbsp; ✉️ [kennethjhonaycardo@gmail.com](mailto:kennethjhonaycardo@gmail.com)
 
 </div>
