@@ -11,7 +11,7 @@
 <g font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif">
 <text x="28" y="44" font-size="22" font-weight="700" fill="#FFFFFF">2026 at a glance</text>
 <rect x="29" y="54" width="48" height="3" rx="1.5" fill="url(#acc)"/>
-<text x="852" y="44" font-size="12" fill="#9FB0C9" text-anchor="end">Jan 1 – Dec 19 · includes contributions</text>
+<text x="852" y="44" font-size="12" fill="#9FB0C9" text-anchor="end">Jan 1 – Dec 20 · includes contributions</text>
 
 <text x="28" y="118" font-size="52" font-weight="800" fill="#1CC8F2">937</text>
 <text x="30" y="142" font-size="13" fill="#DCE8FA">Total contributions in 2026</text>
@@ -35,7 +35,7 @@
 <text x="676" y="172" font-size="24" font-weight="700" fill="#FFFFFF">744</text>
 <text x="676" y="191" font-size="12" fill="#A9B8D0">Private contributions</text>
 <rect x="28" y="214" width="98" height="70" rx="9" fill="#061838" fill-opacity="0.55" stroke="#1CC8F2" stroke-opacity="0.18"/>
-<text x="77" y="248" font-size="26" font-weight="700" fill="#1CC8F2" text-anchor="middle">4</text>
+<text x="77" y="248" font-size="26" font-weight="700" fill="#1CC8F2" text-anchor="middle">0</text>
 <text x="77" y="266" font-size="9.5" fill="#A9B8D0" text-anchor="middle">Current streak</text>
 <text x="77" y="277" font-size="9.5" fill="#A9B8D0" text-anchor="middle">(days)</text>
 <rect x="134" y="214" width="98" height="70" rx="9" fill="#061838" fill-opacity="0.55" stroke="#1CC8F2" stroke-opacity="0.18"/>
@@ -408,6 +408,7 @@
 <rect x="800" y="270" width="8.5" height="8.5" rx="2" fill="#13408F"><title>2026-12-17: 2</title></rect>
 <rect x="800" y="281" width="8.5" height="8.5" rx="2" fill="#1CC8F2"><title>2026-12-18: 16</title></rect>
 <rect x="800" y="292" width="8.5" height="8.5" rx="2" fill="#0E2C5E"><title>2026-12-19: 0</title></rect>
+<rect x="811" y="226" width="8.5" height="8.5" rx="2" fill="#0E2C5E"><title>2026-12-20: 0</title></rect>
 <text x="28" y="310" font-size="11" font-weight="600" fill="#DCE8FA">By month</text>
 <rect x="30.0" y="346.7" width="13.0" height="13.3" rx="1.5" fill="url(#bar)"><title>Jan: 78</title></rect>
 <text x="36.5" y="371" font-size="7" fill="#8893A4" text-anchor="middle">J</text>
