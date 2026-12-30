@@ -196,3 +196,119 @@ print(json.dumps({
     "currentStreak": current, "longestStreak": longest, "activeDays": active_days,
     "monthly": dict(zip(month_names, monthly)),
 }, indent=1))
+
+
+# ---------- Self-hosted stats + streak cards (replace third-party images) ----------
+ASSETS = os.path.dirname(os.path.abspath(OUT))
+
+def _mdy(date, year=True):
+    dt = datetime.strptime(date, "%Y-%m-%d")
+    s = dt.strftime("%b ") + str(dt.day)
+    return s + dt.strftime(", %Y") if year else s
+
+created = gql('query($login: String!) { user(login: $login) { createdAt } }', {"login": USER})["user"]["createdAt"][:10]
+
+all_days = {}
+for y in range(int(created[:4]), YEAR + 1):
+    y_from = f"{y}-01-01T00:00:00Z"
+    y_to = to if y == YEAR else f"{y}-12-31T23:59:59Z"
+    yc = gql(QUERY, {"login": USER, "from": y_from, "to": y_to})["user"]["contributionsCollection"]["contributionCalendar"]
+    for w in yc["weeks"]:
+        for d in w["contributionDays"]:
+            if d["date"].startswith(str(y)) and d["date"] <= to[:10]:
+                all_days[d["date"]] = d["contributionCount"]
+all_seq = sorted(all_days)
+all_total = sum(all_days.values())
+
+best_len, best_start, best_end = 0, None, None
+run, run_start = 0, None
+for dt in all_seq:
+    if all_days[dt] > 0:
+        if run == 0:
+            run_start = dt
+        run += 1
+        if run > best_len:
+            best_len, best_start, best_end = run, run_start, dt
+    else:
+        run = 0
+cur_seq = list(all_seq)
+if cur_seq and all_days[cur_seq[-1]] == 0:
+    cur_seq = cur_seq[:-1]  # today may not be over yet
+cur_len = 0
+for dt in reversed(cur_seq):
+    if all_days[dt] > 0:
+        cur_len += 1
+    else:
+        break
+cur_start = cur_seq[-cur_len] if cur_len else None
+cur_end = cur_seq[-1] if cur_seq else None
+
+FONT2 = "&quot;Segoe UI&quot;, Ubuntu, Helvetica, Arial, sans-serif"
+CARD_BG = "#081F4D"
+
+# Stats card: this year's numbers, no rank.
+sw, sh = 450, 195
+rows = [
+    ("Total contributions", total),
+    ("Commits", commits),
+    ("Pull requests", prs),
+    ("Issues", issues),
+    ("Code reviews", reviews),
+]
+icons = [
+    '<path d="M8 1.5l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',
+    '<circle cx="8" cy="8" r="3.2" fill="none" stroke="#1665FF" stroke-width="1.8"/><path d="M8 1.2v3.6M8 11.2v3.6" stroke="#1665FF" stroke-width="1.8" stroke-linecap="round"/>',
+    '<circle cx="4" cy="3.5" r="1.8" fill="none" stroke="#1665FF" stroke-width="1.5"/><circle cx="4" cy="12.5" r="1.8" fill="none" stroke="#1665FF" stroke-width="1.5"/><circle cx="12" cy="12.5" r="1.8" fill="none" stroke="#1665FF" stroke-width="1.5"/><path d="M4 5.3v5.4M12 10.7V7.5A2.5 2.5 0 0 0 9.5 5H7.2" fill="none" stroke="#1665FF" stroke-width="1.5" stroke-linecap="round"/><path d="M8.4 3.4L6.6 5l1.8 1.6" fill="none" stroke="#1665FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<circle cx="8" cy="8" r="6" fill="none" stroke="#1665FF" stroke-width="1.7"/><circle cx="8" cy="8" r="2" />',
+    '<path d="M2.2 3.2A1.7 1.7 0 0 1 3.9 1.5h8.2a1.7 1.7 0 0 1 1.7 1.7v5.2a1.7 1.7 0 0 1-1.7 1.7H7.2L4 13.4v-3.3h-.1a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M5 5.2h6M5 7.4h4" stroke="#081F4D" stroke-width="1.1" stroke-linecap="round"/>',
+]
+sp = []
+sp.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{sw}" height="{sh}" viewBox="0 0 {sw} {sh}" role="img" aria-label="{YEAR} GitHub stats: {fmt(total)} contributions, no rank">')
+sp.append(f'<rect x="0.5" y="0.5" width="{sw-1}" height="{sh-1}" rx="6" fill="{CARD_BG}" stroke="#1665FF" stroke-opacity="0.35"/>')
+sp.append(f'<g font-family="{FONT2}">')
+sp.append(f'<text x="25" y="35" font-size="18" font-weight="600" fill="#1CC8F2">{YEAR} GitHub Stats</text>')
+for i, ((label, val), icon) in enumerate(zip(rows, icons)):
+    y = 62 + i * 25
+    sp.append(f'<g transform="translate(25 {y-12}) scale(0.95)" fill="#1665FF">{icon}</g>')
+    sp.append(f'<text x="50" y="{y}" font-size="14" font-weight="600" fill="#EEF4FB">{esc(label)}</text>')
+    sp.append(f'<text x="{sw-28}" y="{y}" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="end">{fmt(val)}</text>')
+sp.append('</g></svg>')
+with open(os.path.join(ASSETS, "github-stats.svg"), "w", encoding="utf-8") as f:
+    f.write("\n".join(sp) + "\n")
+
+# Streak card: all-time totals and streaks, same layout as before.
+kw, kh = 495, 195
+if cur_len:
+    cur_range = _mdy(cur_start, False) + " - " + _mdy(cur_end, False) if cur_start != cur_end else _mdy(cur_start, False)
+else:
+    cur_range = "No current streak"
+long_range = (_mdy(best_start, True) + " - " + _mdy(best_end, True)) if best_len else "-"
+fire = "M 1.5 0.67 C 1.5 0.67 2.24 3.32 2.24 5.47 C 2.24 7.53 0.89 9.2 -1.17 9.2 C -3.23 9.2 -4.79 7.53 -4.79 5.47 L -4.76 5.11 C -6.78 7.51 -8 10.62 -8 13.99 C -8 18.41 -4.42 22 0 22 C 4.42 22 8 18.41 8 13.99 C 8 8.6 5.41 3.79 1.5 0.67 Z M -0.29 19 C -2.07 19 -3.51 17.6 -3.51 15.86 C -3.51 14.24 -2.46 13.1 -0.7 12.74 C 1.07 12.38 2.9 11.53 3.92 10.16 C 4.31 11.45 4.51 12.81 4.51 14.2 C 4.51 16.85 2.36 19 -0.29 19 Z"
+kp = []
+kp.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{kw}" height="{kh}" viewBox="0 0 {kw} {kh}" role="img" aria-label="GitHub streak: {fmt(all_total)} total contributions, current streak {cur_len} days, longest streak {best_len} days">')
+kp.append(f'<rect x="0.5" y="0.5" width="{kw-1}" height="{kh-1}" rx="4.5" fill="{CARD_BG}"/>')
+kp.append('<line x1="165" y1="28" x2="165" y2="170" stroke="#E4E2E2" stroke-opacity="0.8"/>')
+kp.append('<line x1="330" y1="28" x2="330" y2="170" stroke="#E4E2E2" stroke-opacity="0.8"/>')
+kp.append(f'<g font-family="{FONT2}" text-anchor="middle">')
+kp.append(f'<text x="82.5" y="80" font-size="28" font-weight="700" fill="#FFFFFF">{fmt(all_total)}</text>')
+kp.append('<text x="82.5" y="116" font-size="14" fill="#EEF4FB">Total Contributions</text>')
+kp.append(f'<text x="82.5" y="146" font-size="12" fill="#8893A4">{esc(_mdy(created))} - Present</text>')
+kp.append('<circle cx="247.5" cy="71" r="40" fill="none" stroke="#1CC8F2" stroke-width="5"/>')
+kp.append(f'<g transform="translate(247.5 19.5)"><circle cx="0" cy="11" r="12" fill="{CARD_BG}"/><path d="{fire}" fill="#1665FF"/></g>')
+kp.append(f'<text x="247.5" y="80" font-size="28" font-weight="700" fill="#FFFFFF">{cur_len}</text>')
+kp.append('<text x="247.5" y="140" font-size="14" font-weight="700" fill="#1CC8F2">Current Streak</text>')
+kp.append(f'<text x="247.5" y="166" font-size="12" fill="#8893A4">{esc(cur_range)}</text>')
+kp.append(f'<text x="412.5" y="80" font-size="28" font-weight="700" fill="#FFFFFF">{best_len}</text>')
+kp.append('<text x="412.5" y="116" font-size="14" fill="#EEF4FB">Longest Streak</text>')
+kp.append(f'<text x="412.5" y="146" font-size="12" fill="#8893A4">{esc(long_range)}</text>')
+kp.append('</g></svg>')
+with open(os.path.join(ASSETS, "streak.svg"), "w", encoding="utf-8") as f:
+    f.write("\n".join(kp) + "\n")
+
+print(json.dumps({
+    "allTimeContributions": all_total,
+    "allTimeCurrentStreak": cur_len, "currentStreakRange": cur_range,
+    "allTimeLongestStreak": best_len, "longestStreakRange": long_range,
+    "accountCreated": created,
+}, indent=1))
+
